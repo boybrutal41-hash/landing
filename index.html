@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Alsz - Transforming Traditional Businesses into Online Brands. Digital transformation agency specializing in web ecosystem migration.">
+    <title>Alsz | Digital Transformation Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           CSS Custom Properties & Design System
+           ========================================== */
+
+        :root {
+            /* Colors */
+            --color-bg-primary: #1e262b;
+            --color-bg-secondary: #161c20;
+            --color-accent-primary: #e57c23;
+            --color-accent-secondary: #4cd3b5;
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #a0aab0;
+            --color-border: rgba(255, 255, 255, 0.1);
+            --color-error: #ff6b6b;
+            --color-success: #4cd3b5;
+
+            /* Typography */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 2rem;
+            --font-size-4xl: 2.5rem;
+            --font-size-5xl: 3rem;
+
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+
+            /* Transitions */
+            --transition-fast: 150ms ease-in-out;
+            --transition-base: 300ms ease-in-out;
+            --transition-slow: 500ms ease-in-out;
+
+            /* Border Radius */
+            --radius-sm: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+
+            /* Z-Index */
+            --z-navbar: 1000;
+            --z-drawer: 999;
+            --z-modal: 1010;
+        }
+
+        /* ==========================================
+           Reset & Base Styles
+           ========================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            font-size: var(--font-size-base);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: var(--font-family);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==========================================
+           Navbar / Header
+           ========================================== */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: var(--z-navbar);
+            background: rgba(30, 38, 43, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .navbar__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-md) var(--space-lg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar__logo {
+            flex-shrink: 0;
+        }
+
+        .navbar__logo-text {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar__menu {
+            display: none;
+            list-style: none;
+            gap: var(--space-xl);
+            flex: 1;
+            margin: 0 var(--space-3xl);
+        }
+
+        .navbar__link {
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            transition: color var(--transition-base);
+            position: relative;
+        }
+
+        .navbar__link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-accent-primary);
+            transition: width var(--transition-base);
+        }
+
+        .navbar__link:hover {
+            color: var(--color-text-primary);
+        }
+
+        .navbar__link:hover::after {
+            width: 100%;
+        }
+
+        .navbar__cta {
+            display: none;
+            padding: var(--space-sm) var(--space-lg);
+            background-color: var(--color-accent-primary);
+            color: var(--color-bg-primary);
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+        }
+
+        .navbar__cta:hover {
+            background-color: #d46b14;
+            transform: translateY(-2px);
+        }
+
+        .navbar__hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .hamburger__line {
+            width: 24px;
+            height: 2px;
+            background-color: var(--color-text-primary);
+            border-radius: 1px;
+            transition: all var(--transition-base);
+            transform-origin: center;
+        }
+
+        .navbar__hamburger[aria-expanded="true"] .hamburger__line:nth-child(1) {
+            transform: rotate(45deg) translateY(10px);
+        }
+
+        .navbar__hamburger[aria-expanded="true"] .hamburger__line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .navbar__hamburger[aria-expanded="true"] .hamburger__line:nth-child(3) {
+            transform: rotate(-45deg) translateY(-10px);
+        }
+
+        .navbar__drawer {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: var(--color-bg-secondary);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--space-lg);
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .navbar__drawer.active {
+            display: flex;
+        }
+
+        .navbar__drawer-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .navbar__drawer-link {
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            padding: var(--space-sm) 0;
+            transition: color var(--transition-base);
+            display: block;
+        }
+
+        .navbar__drawer-link:hover {
+            color: var(--color-accent-primary);
+        }
+
+        .navbar__drawer-cta {
+            width: 100%;
+            padding: var(--space-md);
+            background-color: var(--color-accent-primary);
+            color: var(--color-bg-primary);
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+            margin-top: var(--space-sm);
+        }
+
+        .navbar__drawer-cta:active {
+            transform: scale(0.98);
+        }
+
+        @media (min-width: 768px) {
+            .navbar__menu {
+                display: flex;
+            }
+
+            .navbar__cta {
+                display: block;
+            }
+
+            .navbar__hamburger {
+                display: none;
+            }
+
+            .navbar__drawer {
+                display: none !important;
+            }
+        }
+
+        /* ==========================================
+           Hero Section
+           ========================================== */
+
+        .hero {
+            padding: var(--space-3xl) var(--space-lg);
+            background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(230, 124, 35, 0.1) 0%, rgba(230, 124, 35, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero__content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xl);
+        }
+
+        .hero__headline {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero__subheadline {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .hero__buttons {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .hero__visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .tech-card {
+            width: 100%;
+            max-width: 320px;
+            background: linear-gradient(135deg, rgba(76, 211, 181, 0.1) 0%, rgba(229, 124, 35, 0.05) 100%);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            backdrop-filter: blur(10px);
+            animation: floatCard var(--transition-slow) ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .tech-card__header {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .tech-card__dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .tech-card__dot--primary {
+            background-color: var(--color-accent-primary);
+        }
+
+        .tech-card__dot--accent {
+            background-color: var(--color-accent-secondary);
+        }
+
+        .tech-card__dot--muted {
+            background-color: var(--color-border);
+        }
+
+        .tech-card__body {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .tech-card__line {
+            height: 8px;
+            background: linear-gradient(90deg, var(--color-accent-secondary), transparent);
+            border-radius: 2px;
+        }
+
+        .tech-card__line--long {
+            width: 100%;
+        }
+
+        .tech-card__line--medium {
+            width: 75%;
+        }
+
+        .tech-card__line--short {
+            width: 50%;
+        }
+
+        .tech-card__footer {
+            display: flex;
+            justify-content: center;
+        }
+
+        .tech-card__icon {
+            width: 32px;
+            height: 32px;
+            color: var(--color-accent-secondary);
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (min-width: 768px) {
+            .hero__container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero__headline {
+                font-size: var(--font-size-4xl);
+            }
+
+            .hero__buttons {
+                flex-direction: row;
+            }
+
+            .hero__visual {
+                min-height: 500px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero__headline {
+                font-size: var(--font-size-5xl);
+            }
+        }
+
+        /* ==========================================
+           Buttons
+           ========================================== */
+
+        .button {
+            padding: var(--space-md) var(--space-2xl);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            transition: all var(--transition-base);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        .button--primary {
+            background-color: var(--color-accent-primary);
+            color: var(--color-bg-primary);
+        }
+
+        .button--primary:hover {
+            background-color: #d46b14;
+            transform: translateY(-2px);
+        }
+
+        .button--primary:active {
+            transform: translateY(0);
+        }
+
+        .button--secondary {
+            background-color: transparent;
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        .button--secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--color-accent-secondary);
+        }
+
+        /* ==========================================
+           Features Section
+           ========================================== */
+
+        .features {
+            padding: var(--space-3xl) var(--space-lg);
+            background-color: var(--color-bg-secondary);
+        }
+
+        .features__container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features__title {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            text-align: center;
+        }
+
+        .features__subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .features__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-2xl);
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(76, 211, 181, 0.05) 0%, rgba(229, 124, 35, 0.05) 100%);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl) var(--space-xl);
+            transition: all var(--transition-base);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .feature-card:hover {
+            background: linear-gradient(135deg, rgba(76, 211, 181, 0.1) 0%, rgba(229, 124, 35, 0.1) 100%);
+            border-color: var(--color-accent-secondary);
+            transform: translateY(-8px);
+        }
+
+        .feature-card__icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--color-accent-secondary), var(--color-accent-primary));
+            border-radius: var(--radius-md);
+            flex-shrink: 0;
+        }
+
+        .feature-card__icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--color-bg-primary);
+        }
+
+        .feature-card__title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin: var(--space-md) 0 0 0;
+        }
+
+        .feature-card__description {
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        .feature-card__link {
+            color: var(--color-accent-secondary);
+            font-weight: 500;
+            transition: all var(--transition-base);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            width: fit-content;
+        }
+
+        .feature-card__link:hover {
+            color: var(--color-accent-primary);
+        }
+
+        @media (min-width: 768px) {
+            .features__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features__title {
+                font-size: var(--font-size-4xl);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .features__grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ==========================================
+           Why Us Section
+           ========================================== */
+
+        .why-us {
+            padding: var(--space-3xl) var(--space-lg);
+            background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+        }
+
+        .why-us__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+        }
+
+        .why-us__title {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+        }
+
+        .why-us__subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .why-us__list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        .why-us__item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-lg);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+        }
+
+        .why-us__checkmark {
+            width: 28px;
+            height: 28px;
+            background-color: var(--color-accent-secondary);
+            color: var(--color-bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: var(--font-size-sm);
+        }
+
+        .why-us__visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stats-card {
+            width: 100%;
+            max-width: 350px;
+            background: linear-gradient(135deg, rgba(76, 211, 181, 0.1) 0%, rgba(229, 124, 35, 0.05) 100%);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        .stats-card__item {
+            text-align: center;
+        }
+
+        .stats-card__number {
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-accent-secondary), var(--color-accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-sm);
+        }
+
+        .stats-card__label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stats-card__divider {
+            height: 1px;
+            background-color: var(--color-border);
+        }
+
+        @media (min-width: 768px) {
+            .why-us__container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .why-us__title {
+                font-size: var(--font-size-4xl);
+            }
+
+            .stats-card {
+                flex-direction: row;
+                justify-content: space-around;
+                align-items: center;
+            }
+
+            .stats-card__divider {
+                width: 1px;
+                height: auto;
+            }
+        }
+
+        /* ==========================================
+           Lead Capture / Contact Section
+           ========================================== */
+
+        .lead-capture {
+            padding: var(--space-3xl) var(--space-lg);
+            background-color: var(--color-bg-secondary);
+        }
+
+        .lead-capture__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3xl);
+            align-items: stretch;
+        }
+
+        .lead-capture__content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .lead-capture__title {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+        }
+
+        .lead-capture__description {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-2xl);
+            line-height: 1.7;
+        }
+
+        .lead-capture__highlights {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            font-size: var(--font-size-base);
+        }
+
+        .highlight-item__icon {
+            font-size: var(--font-size-xl);
+            flex-shrink: 0;
+        }
+
+        .form-card {
+            background: linear-gradient(135deg, rgba(76, 211, 181, 0.05) 0%, rgba(229, 124, 35, 0.05) 100%);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl) var(--space-xl);
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        .form__group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .form__label {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form__input {
+            padding: var(--space-md);
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-base);
+            font-family: var(--font-family);
+            transition: all var(--transition-base);
+        }
+
+        .form__input::placeholder {
+            color: var(--color-text-secondary);
+        }
+
+        .form__input:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: var(--color-accent-secondary);
+            box-shadow: 0 0 0 3px rgba(76, 211, 181, 0.1);
+        }
+
+        .form__input.error {
+            border-color: var(--color-error);
+            background-color: rgba(255, 107, 107, 0.05);
+        }
+
+        .form__input.error:focus {
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .form__select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234cd3b5' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right var(--space-md) center;
+            padding-right: var(--space-2xl);
+        }
+
+        .form__error {
+            font-size: var(--font-size-sm);
+            color: var(--color-error);
+            display: none;
+        }
+
+        .form__error.show {
+            display: block;
+        }
+
+        .form__submit {
+            width: 100%;
+            padding: var(--space-md);
+            background-color: var(--color-accent-primary);
+            color: var(--color-bg-primary);
+            font-weight: 600;
+            font-size: var(--font-size-base);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+            margin-top: var(--space-md);
+        }
+
+        .form__submit:hover {
+            background-color: #d46b14;
+            transform: translateY(-2px);
+        }
+
+        .form__submit:active {
+            transform: translateY(0);
+        }
+
+        .form__submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form__success {
+            display: none;
+            background: linear-gradient(135deg, rgba(76, 211, 181, 0.15) 0%, rgba(76, 211, 181, 0.05) 100%);
+            border: 1px solid var(--color-accent-secondary);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            animation: slideIn var(--transition-base);
+        }
+
+        .form__success.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form__success-content {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-lg);
+        }
+
+        .form__success-icon {
+            font-size: var(--font-size-2xl);
+            color: var(--color-accent-secondary);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+        }
+
+        .form__success-title {
+            font-weight: 600;
+            font-size: var(--font-size-base);
+            margin-bottom: var(--space-xs);
+        }
+
+        .form__success-message {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        @media (min-width: 768px) {
+            .lead-capture__container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .lead-capture__title {
+                font-size: var(--font-size-4xl);
+            }
+
+            .form-card {
+                position: sticky;
+                top: 120px;
+                height: fit-content;
+            }
+        }
+
+        /* ==========================================
+           Footer
+           ========================================== */
+
+        .footer {
+            background-color: var(--color-bg-primary);
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-2xl) var(--space-lg);
+        }
+
+        .footer__container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer__top {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer__logo {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer__nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xl);
+        }
+
+        .footer__link {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            transition: color var(--transition-base);
+        }
+
+        .footer__link:hover {
+            color: var(--color-accent-secondary);
+        }
+
+        .footer__divider {
+            height: 1px;
+            background-color: var(--color-border);
+            margin: var(--space-lg) 0;
+        }
+
+        .footer__bottom {
+            text-align: center;
+        }
+
+        .footer__copyright {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        @media (min-width: 768px) {
+            .footer__top {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            :root {
+                --font-size-3xl: 1.75rem;
+                --font-size-4xl: 2rem;
+                --font-size-5xl: 2.25rem;
+                --space-3xl: 2rem;
+            }
+
+            .hero {
+                padding: var(--space-2xl) var(--space-lg);
+            }
+
+            .features,
+            .why-us,
+            .lead-capture {
+                padding: var(--space-2xl) var(--space-lg);
+            }
+
+            .tech-card {
+                max-width: 100%;
+            }
+
+            .hero__visual {
+                min-height: 300px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar" role="banner">
+        <nav class="navbar__container" role="navigation" aria-label="Main navigation">
+            <div class="navbar__logo">
+                <span class="navbar__logo-text">Alszbuilds</span>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <ul class="navbar__menu" id="navMenu">
+                <li><a href="#services" class="navbar__link">Services</a></li>
+                <li><a href="#why-us" class="navbar__link">Why Us</a></li>
+            </ul>
+
+            <!-- CTA Button -->
+            <button class="navbar__cta" id="navCta">Get Started</button>
+
+            <!-- Mobile Hamburger Menu -->
+            <button class="navbar__hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span class="hamburger__line"></span>
+                <span class="hamburger__line"></span>
+                <span class="hamburger__line"></span>
+            </button>
+        </nav>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="navbar__drawer" id="navDrawer" aria-hidden="true">
+            <ul class="navbar__drawer-menu">
+                <li><a href="#services" class="navbar__drawer-link">Services</a></li>
+                <li><a href="#why-us" class="navbar__drawer-link">Why Us</a></li>
+                <li><button class="navbar__drawer-cta">Get Started</button></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" role="region" aria-label="Hero section">
+        <div class="hero__container">
+            <div class="hero__content">
+                <h1 class="hero__headline">Transforming Traditional Businesses into Online Brands</h1>
+                <p class="hero__subheadline">Migrate your legacy systems into a modern, scalable web ecosystem. We specialize in end-to-end digital transformation for enterprises ready to compete online.</p>
+                
+                <div class="hero__buttons">
+                    <button class="button button--primary" id="heroCta">Start Your Transformation</button>
+                    <button class="button button--secondary">Watch Demo</button>
+                </div>
+            </div>
+
+            <!-- Tech Card Visual Element -->
+            <div class="hero__visual">
+                <div class="tech-card">
+                    <div class="tech-card__header">
+                        <div class="tech-card__dot tech-card__dot--primary"></div>
+                        <div class="tech-card__dot tech-card__dot--accent"></div>
+                        <div class="tech-card__dot tech-card__dot--muted"></div>
+                    </div>
+                    <div class="tech-card__body">
+                        <div class="tech-card__line tech-card__line--long"></div>
+                        <div class="tech-card__line tech-card__line--medium"></div>
+                        <div class="tech-card__line tech-card__line--short"></div>
+                    </div>
+                    <div class="tech-card__footer">
+                        <svg class="tech-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="services" role="region" aria-label="Services and features">
+        <div class="features__container">
+            <h2 class="features__title">Our Core Services</h2>
+            <p class="features__subtitle">Comprehensive solutions designed for modern business growth</p>
+
+            <div class="features__grid">
+                <!-- Feature 1: Enterprise Modernization -->
+                <article class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="2" y1="20" x2="22" y2="20"></line>
+                        </svg>
+                    </div>
+                    <h3 class="feature-card__title">Enterprise Modernization</h3>
+                    <p class="feature-card__description">Seamlessly migrate legacy systems to cloud-native architecture with zero downtime. Our experts handle database optimization, API integration, and system consolidation.</p>
+                    <a href="#" class="feature-card__link">Learn more →</a>
+                </article>
+
+                <!-- Feature 2: Full-Stack Deployment -->
+                <article class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <polyline points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"></polyline>
+                            <line x1="12" y1="12" x2="20" y2="7.5"></line>
+                            <line x1="12" y1="12" x2="12" y2="21"></line>
+                            <line x1="12" y1="12" x2="4" y2="7.5"></line>
+                        </svg>
+                    </div>
+                    <h3 class="feature-card__title">Full-Stack Deployment</h3>
+                    <p class="feature-card__description">End-to-end development and deployment of custom web applications. From frontend interfaces to backend infrastructure, we build solutions that scale.</p>
+                    <a href="#" class="feature-card__link">Learn more →</a>
+                </article>
+
+                <!-- Feature 3: E-Commerce Scale -->
+                <article class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-card__title">E-Commerce Scale</h3>
+                    <p class="feature-card__description">Build and optimize high-performance online storefronts. Payment processing, inventory management, and analytics—all integrated for growth.</p>
+                    <a href="#" class="feature-card__link">Learn more →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-us" id="why-us" role="region" aria-label="Why choose us">
+        <div class="why-us__container">
+            <div class="why-us__content">
+                <h2 class="why-us__title">Why Choose Alsz</h2>
+                <p class="why-us__subtitle">Proven expertise in digital transformation</p>
+                
+                <ul class="why-us__list">
+                    <li class="why-us__item">
+                        <div class="why-us__checkmark">✓</div>
+                        <span>10+ years transforming enterprises into digital leaders</span>
+                    </li>
+                    <li class="why-us__item">
+                        <div class="why-us__checkmark">✓</div>
+                        <span>20+ successful projects across fintech, retail, and SaaS</span>
+                    </li>
+                    <li class="why-us__item">
+                        <div class="why-us__checkmark">✓</div>
+                        <span>Agile methodology with transparent communication</span>
+                    </li>
+                    <li class="why-us__item">
+                        <div class="why-us__checkmark">✓</div>
+                        <span>Dedicated post-launch support and continuous optimization</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="why-us__visual">
+                <div class="stats-card">
+                    <div class="stats-card__item">
+                        <div class="stats-card__number">98%</div>
+                        <div class="stats-card__label">Client Satisfaction</div>
+                    </div>
+                    <div class="stats-card__divider"></div>
+                    <div class="stats-card__item">
+                        <div class="stats-card__number">40%</div>
+                        <div class="stats-card__label">Average Revenue Growth</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Capture / Contact Section -->
+    <section class="lead-capture" role="region" aria-label="Contact and lead capture">
+        <div class="lead-capture__container">
+            <div class="lead-capture__content">
+                <h2 class="lead-capture__title">Ready to Transform?</h2>
+                <p class="lead-capture__description">Let's discuss how Alsz can accelerate your digital journey. Share your project scope, and our team will reach out within 24 hours.</p>
+                
+                <div class="lead-capture__highlights">
+                    <div class="highlight-item">
+                        <span class="highlight-item__icon">⚡</span>
+                        <span>Free consultation & strategy session</span>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-item__icon">🎯</span>
+                        <span>Custom roadmap for your transformation</span>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-item__icon">🚀</span>
+                        <span>No long-term contracts required</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lead Capture Form Card -->
+            <div class="form-card">
+                <form class="form" id="contactForm" novalidate>
+                    <div class="form__group">
+                        <label for="fullName" class="form__label">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            class="form__input" 
+                            placeholder="Your name"
+                            aria-label="Full Name"
+                            required
+                        >
+                        <span class="form__error" id="fullNameError" aria-live="polite" aria-atomic="true"></span>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="businessEmail" class="form__label">Business Email</label>
+                        <input 
+                            type="email" 
+                            id="businessEmail" 
+                            name="businessEmail" 
+                            class="form__input" 
+                            placeholder="you@company.com"
+                            aria-label="Business Email"
+                            required
+                        >
+                        <span class="form__error" id="businessEmailError" aria-live="polite" aria-atomic="true"></span>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="projectScope" class="form__label">Project Scope</label>
+                        <select 
+                            id="projectScope" 
+                            name="projectScope" 
+                            class="form__input form__select"
+                            aria-label="Project Scope"
+                            required
+                        >
+                            <option value="">Select your project scope</option>
+                            <option value="website">Website Redesign</option>
+                            <option value="app">Web Application</option>
+                            <option value="ecommerce">E-Commerce Platform</option>
+                            <option value="migration">Legacy Migration</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <span class="form__error" id="projectScopeError" aria-live="polite" aria-atomic="true"></span>
+                    </div>
+
+                    <button type="submit" class="button button--primary form__submit">Get Your Free Consultation</button>
+
+                    <!-- Success Message -->
+                    <div class="form__success" id="formSuccess" aria-hidden="true">
+                        <div class="form__success-content">
+                            <span class="form__success-icon">✓</span>
+                            <div>
+                                <p class="form__success-title">Thank you!</p>
+                                <p class="form__success-message">We've received your inquiry. Our team will contact you within 24 hours.</p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer__container">
+            <div class="footer__top">
+                <div class="footer__branding">
+                    <span class="footer__logo">Alszbuilds</span>
+                </div>
+                <nav class="footer__nav" aria-label="Footer navigation">
+                    <a href="#" class="footer__link">Privacy Policy</a>
+                    <a href="#" class="footer__link">Terms of Service</a>
+                    <a href="#" class="footer__link">Contact</a>
+                </nav>
+            </div>
+            <div class="footer__divider"></div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2026 Alszbuilds. All rights reserved. | Transforming businesses into online brands.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ==========================================
+           Mobile Navigation Toggle
+           ========================================== */
+
+        const hamburger = document.getElementById('hamburger');
+        const navDrawer = document.getElementById('navDrawer');
+        const navDrawerLinks = document.querySelectorAll('.navbar__drawer-link');
+        const navDrawerCta = document.querySelector('.navbar__drawer-cta');
+
+        function toggleMobileMenu() {
+            const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+            
+            if (isExpanded) {
+                hamburger.setAttribute('aria-expanded', 'false');
+                navDrawer.setAttribute('aria-hidden', 'true');
+                navDrawer.classList.remove('active');
+            } else {
+                hamburger.setAttribute('aria-expanded', 'true');
+                navDrawer.setAttribute('aria-hidden', 'false');
+                navDrawer.classList.add('active');
+            }
+        }
+
+        function closeMenuOnNavigation() {
+            hamburger.setAttribute('aria-expanded', 'false');
+            navDrawer.setAttribute('aria-hidden', 'true');
+            navDrawer.classList.remove('active');
+        }
+
+        hamburger.addEventListener('click', toggleMobileMenu);
+
+        navDrawerLinks.forEach(link => {
+            link.addEventListener('click', closeMenuOnNavigation);
+        });
+
+        navDrawerCta.addEventListener('click', () => {
+            closeMenuOnNavigation();
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        document.getElementById('navCta')?.addEventListener('click', () => {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        document.getElementById('heroCta')?.addEventListener('click', () => {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        /* ==========================================
+           Form Validation & Submission
+           ========================================== */
+
+        const contactForm = document.getElementById('contactForm');
+        const fullNameInput = document.getElementById('fullName');
+        const businessEmailInput = document.getElementById('businessEmail');
+        const projectScopeInput = document.getElementById('projectScope');
+        const fullNameError = document.getElementById('fullNameError');
+        const businessEmailError = document.getElementById('businessEmailError');
+        const projectScopeError = document.getElementById('projectScopeError');
+        const formSuccess = document.getElementById('formSuccess');
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        function validateFullName() {
+            const value = fullNameInput.value.trim();
+            const isValid = value.length > 0;
+
+            if (!isValid) {
+                fullNameInput.classList.add('error');
+                fullNameError.textContent = 'Full name is required';
+                fullNameError.classList.add('show');
+            } else {
+                fullNameInput.classList.remove('error');
+                fullNameError.textContent = '';
+                fullNameError.classList.remove('show');
+            }
+
+            return isValid;
+        }
+
+        function validateBusinessEmail() {
+            const value = businessEmailInput.value.trim();
+            const isValid = value.length > 0 && emailRegex.test(value);
+
+            if (!isValid) {
+                businessEmailInput.classList.add('error');
+                if (value.length === 0) {
+                    businessEmailError.textContent = 'Business email is required';
+                } else {
+                    businessEmailError.textContent = 'Please enter a valid email address';
+                }
+                businessEmailError.classList.add('show');
+            } else {
+                businessEmailInput.classList.remove('error');
+                businessEmailError.textContent = '';
+                businessEmailError.classList.remove('show');
+            }
+
+            return isValid;
+        }
+
+        function validateProjectScope() {
+            const value = projectScopeInput.value;
+            const isValid = value.length > 0;
+
+            if (!isValid) {
+                projectScopeInput.classList.add('error');
+                projectScopeError.textContent = 'Please select a project scope';
+                projectScopeError.classList.add('show');
+            } else {
+                projectScopeInput.classList.remove('error');
+                projectScopeError.textContent = '';
+                projectScopeError.classList.remove('show');
+            }
+
+            return isValid;
+        }
+
+        function validateForm() {
+            const isFullNameValid = validateFullName();
+            const isEmailValid = validateBusinessEmail();
+            const isScopeValid = validateProjectScope();
+
+            return isFullNameValid && isEmailValid && isScopeValid;
+        }
+
+        function clearForm() {
+            fullNameInput.value = '';
+            businessEmailInput.value = '';
+            projectScopeInput.value = '';
+            
+            fullNameInput.classList.remove('error');
+            businessEmailInput.classList.remove('error');
+            projectScopeInput.classList.remove('error');
+            
+            fullNameError.textContent = '';
+            fullNameError.classList.remove('show');
+            businessEmailError.textContent = '';
+            businessEmailError.classList.remove('show');
+            projectScopeError.textContent = '';
+            projectScopeError.classList.remove('show');
+        }
+
+        function showSuccessMessage() {
+            formSuccess.classList.add('show');
+            formSuccess.setAttribute('aria-hidden', 'false');
+        }
+
+        function hideSuccessMessage() {
+            formSuccess.classList.remove('show');
+            formSuccess.setAttribute('aria-hidden', 'true');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            hideSuccessMessage();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            const formData = {
+                fullName: fullNameInput.value.trim(),
+                businessEmail: businessEmailInput.value.trim(),
+                projectScope: projectScopeInput.value,
+                timestamp: new Date().toISOString()
+            };
+
+            console.log('Form submitted successfully:', formData);
+
+            showSuccessMessage();
+            clearForm();
+            contactForm.reset();
+
+            setTimeout(() => {
+                hideSuccessMessage();
+            }, 5000);
+        }
+
+        fullNameInput?.addEventListener('blur', validateFullName);
+        businessEmailInput?.addEventListener('blur', validateBusinessEmail);
+        projectScopeInput?.addEventListener('blur', validateProjectScope);
+
+        fullNameInput?.addEventListener('focus', () => {
+            fullNameInput.classList.remove('error');
+        });
+
+        businessEmailInput?.addEventListener('focus', () => {
+            businessEmailInput.classList.remove('error');
+        });
+
+        projectScopeInput?.addEventListener('focus', () => {
+            projectScopeInput.classList.remove('error');
+        });
+
+        contactForm?.addEventListener('submit', handleFormSubmit);
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    closeMenuOnNavigation();
+                    
+                    const target = document.querySelector(href);
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Alsz Landing Page Initialized');
+        });
+    </script>
+</body>
+</html>
