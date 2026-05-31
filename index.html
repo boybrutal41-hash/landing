@@ -6,6 +6,7 @@
     <meta name="description" content="Alsz - Transforming Traditional Businesses into Online Brands. Digital transformation agency specializing in web ecosystem migration.">
     <title>Alsz | Digital Transformation Agency</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
     
     <style>
         /* ==========================================
@@ -818,7 +819,8 @@
             letter-spacing: 0.5px;
         }
 
-        .form__input {
+        .form__input,
+        .form__textarea {
             padding: var(--space-md);
             background-color: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--color-border);
@@ -829,42 +831,17 @@
             transition: all var(--transition-base);
         }
 
-        .form__input::placeholder {
+        .form__input::placeholder,
+        .form__textarea::placeholder {
             color: var(--color-text-secondary);
         }
 
-        .form__input:focus {
+        .form__input:focus,
+        .form__textarea:focus {
             outline: none;
             background-color: rgba(255, 255, 255, 0.08);
             border-color: var(--color-accent-secondary);
             box-shadow: 0 0 0 3px rgba(76, 211, 181, 0.1);
-        }
-
-        .form__input.error {
-            border-color: var(--color-error);
-            background-color: rgba(255, 107, 107, 0.05);
-        }
-
-        .form__input.error:focus {
-            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
-        }
-
-        .form__select {
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234cd3b5' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right var(--space-md) center;
-            padding-right: var(--space-2xl);
-        }
-
-        .form__error {
-            font-size: var(--font-size-sm);
-            color: var(--color-error);
-            display: none;
-        }
-
-        .form__error.show {
-            display: block;
         }
 
         .form__submit {
@@ -1204,7 +1181,7 @@
                     </li>
                     <li class="why-us__item">
                         <div class="why-us__checkmark">✓</div>
-                        <span>20+ successful projects across fintech, retail, and SaaS</span>
+                        <span>200+ successful projects across fintech, retail, and SaaS</span>
                     </li>
                     <li class="why-us__item">
                         <div class="why-us__checkmark">✓</div>
@@ -1256,9 +1233,10 @@
                 </div>
             </div>
 
-            <!-- Lead Capture Form Card -->
+            <!-- Lead Capture Form Card - EmailJS -->
             <div class="form-card">
-                <form class="form" id="contactForm" novalidate>
+                <form class="form" id="contactForm">
+
                     <div class="form__group">
                         <label for="fullName" class="form__label">Full Name</label>
                         <input 
@@ -1267,10 +1245,8 @@
                             name="fullName" 
                             class="form__input" 
                             placeholder="Your name"
-                            aria-label="Full Name"
                             required
                         >
-                        <span class="form__error" id="fullNameError" aria-live="polite" aria-atomic="true"></span>
                     </div>
 
                     <div class="form__group">
@@ -1281,35 +1257,26 @@
                             name="businessEmail" 
                             class="form__input" 
                             placeholder="you@company.com"
-                            aria-label="Business Email"
                             required
                         >
-                        <span class="form__error" id="businessEmailError" aria-live="polite" aria-atomic="true"></span>
                     </div>
 
                     <div class="form__group">
-                        <label for="projectScope" class="form__label">Project Scope</label>
-                        <select 
+                        <label for="projectScope" class="form__label">Message</label>
+                        <textarea 
                             id="projectScope" 
                             name="projectScope" 
-                            class="form__input form__select"
-                            aria-label="Project Scope"
+                            class="form__textarea" 
+                            placeholder="Tell us about your project..."
+                            rows="4"
                             required
-                        >
-                            <option value="">Select your project scope</option>
-                            <option value="website">Website Redesign</option>
-                            <option value="app">Web Application</option>
-                            <option value="ecommerce">E-Commerce Platform</option>
-                            <option value="migration">Legacy Migration</option>
-                            <option value="other">Other</option>
-                        </select>
-                        <span class="form__error" id="projectScopeError" aria-live="polite" aria-atomic="true"></span>
+                        ></textarea>
                     </div>
 
-                    <button type="submit" class="button button--primary form__submit">Get Your Free Consultation</button>
+                    <button type="submit" class="button button--primary form__submit" id="formSubmit">Get Your Free Consultation</button>
 
                     <!-- Success Message -->
-                    <div class="form__success" id="formSuccess" aria-hidden="true">
+                    <div class="form__success" id="formSuccess" style="display: none;">
                         <div class="form__success-content">
                             <span class="form__success-icon">✓</span>
                             <div>
@@ -1344,10 +1311,10 @@
     </footer>
 
     <script>
-        /* ==========================================
-           Mobile Navigation Toggle
-           ========================================== */
+        // Initialize EmailJS
+        emailjs.init("F2sJmvJBKvqPqAIYA");
 
+        /* Mobile Navigation */
         const hamburger = document.getElementById('hamburger');
         const navDrawer = document.getElementById('navDrawer');
         const navDrawerLinks = document.querySelectorAll('.navbar__drawer-link');
@@ -1355,219 +1322,69 @@
 
         function toggleMobileMenu() {
             const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
-            
-            if (isExpanded) {
-                hamburger.setAttribute('aria-expanded', 'false');
-                navDrawer.setAttribute('aria-hidden', 'true');
-                navDrawer.classList.remove('active');
-            } else {
-                hamburger.setAttribute('aria-expanded', 'true');
-                navDrawer.setAttribute('aria-hidden', 'false');
-                navDrawer.classList.add('active');
-            }
+            hamburger.setAttribute('aria-expanded', !isExpanded);
+            navDrawer.classList.toggle('active');
         }
 
-        function closeMenuOnNavigation() {
+        function closeMenu() {
             hamburger.setAttribute('aria-expanded', 'false');
-            navDrawer.setAttribute('aria-hidden', 'true');
             navDrawer.classList.remove('active');
         }
 
         hamburger.addEventListener('click', toggleMobileMenu);
-
-        navDrawerLinks.forEach(link => {
-            link.addEventListener('click', closeMenuOnNavigation);
-        });
-
-        navDrawerCta.addEventListener('click', () => {
-            closeMenuOnNavigation();
-            const contactForm = document.getElementById('contactForm');
-            if (contactForm) {
-                contactForm.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
+        navDrawerLinks.forEach(link => link.addEventListener('click', closeMenu));
+        navDrawerCta.addEventListener('click', closeMenu);
 
         document.getElementById('navCta')?.addEventListener('click', () => {
             const contactForm = document.getElementById('contactForm');
-            if (contactForm) {
-                contactForm.scrollIntoView({ behavior: 'smooth' });
-            }
+            contactForm?.scrollIntoView({ behavior: 'smooth' });
         });
 
         document.getElementById('heroCta')?.addEventListener('click', () => {
             const contactForm = document.getElementById('contactForm');
-            if (contactForm) {
-                contactForm.scrollIntoView({ behavior: 'smooth' });
-            }
+            contactForm?.scrollIntoView({ behavior: 'smooth' });
         });
 
-        /* ==========================================
-           Form Validation & Submission
-           ========================================== */
-
-        const contactForm = document.getElementById('contactForm');
-        const fullNameInput = document.getElementById('fullName');
-        const businessEmailInput = document.getElementById('businessEmail');
-        const projectScopeInput = document.getElementById('projectScope');
-        const fullNameError = document.getElementById('fullNameError');
-        const businessEmailError = document.getElementById('businessEmailError');
-        const projectScopeError = document.getElementById('projectScopeError');
-        const formSuccess = document.getElementById('formSuccess');
-
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        function validateFullName() {
-            const value = fullNameInput.value.trim();
-            const isValid = value.length > 0;
-
-            if (!isValid) {
-                fullNameInput.classList.add('error');
-                fullNameError.textContent = 'Full name is required';
-                fullNameError.classList.add('show');
-            } else {
-                fullNameInput.classList.remove('error');
-                fullNameError.textContent = '';
-                fullNameError.classList.remove('show');
-            }
-
-            return isValid;
-        }
-
-        function validateBusinessEmail() {
-            const value = businessEmailInput.value.trim();
-            const isValid = value.length > 0 && emailRegex.test(value);
-
-            if (!isValid) {
-                businessEmailInput.classList.add('error');
-                if (value.length === 0) {
-                    businessEmailError.textContent = 'Business email is required';
-                } else {
-                    businessEmailError.textContent = 'Please enter a valid email address';
-                }
-                businessEmailError.classList.add('show');
-            } else {
-                businessEmailInput.classList.remove('error');
-                businessEmailError.textContent = '';
-                businessEmailError.classList.remove('show');
-            }
-
-            return isValid;
-        }
-
-        function validateProjectScope() {
-            const value = projectScopeInput.value;
-            const isValid = value.length > 0;
-
-            if (!isValid) {
-                projectScopeInput.classList.add('error');
-                projectScopeError.textContent = 'Please select a project scope';
-                projectScopeError.classList.add('show');
-            } else {
-                projectScopeInput.classList.remove('error');
-                projectScopeError.textContent = '';
-                projectScopeError.classList.remove('show');
-            }
-
-            return isValid;
-        }
-
-        function validateForm() {
-            const isFullNameValid = validateFullName();
-            const isEmailValid = validateBusinessEmail();
-            const isScopeValid = validateProjectScope();
-
-            return isFullNameValid && isEmailValid && isScopeValid;
-        }
-
-        function clearForm() {
-            fullNameInput.value = '';
-            businessEmailInput.value = '';
-            projectScopeInput.value = '';
-            
-            fullNameInput.classList.remove('error');
-            businessEmailInput.classList.remove('error');
-            projectScopeInput.classList.remove('error');
-            
-            fullNameError.textContent = '';
-            fullNameError.classList.remove('show');
-            businessEmailError.textContent = '';
-            businessEmailError.classList.remove('show');
-            projectScopeError.textContent = '';
-            projectScopeError.classList.remove('show');
-        }
-
-        function showSuccessMessage() {
-            formSuccess.classList.add('show');
-            formSuccess.setAttribute('aria-hidden', 'false');
-        }
-
-        function hideSuccessMessage() {
-            formSuccess.classList.remove('show');
-            formSuccess.setAttribute('aria-hidden', 'true');
-        }
-
-        function handleFormSubmit(event) {
-            event.preventDefault();
-
-            hideSuccessMessage();
-
-            if (!validateForm()) {
-                return;
-            }
-
-            const formData = {
-                fullName: fullNameInput.value.trim(),
-                businessEmail: businessEmailInput.value.trim(),
-                projectScope: projectScopeInput.value,
-                timestamp: new Date().toISOString()
-            };
-
-            console.log('Form submitted successfully:', formData);
-
-            showSuccessMessage();
-            clearForm();
-            contactForm.reset();
-
-            setTimeout(() => {
-                hideSuccessMessage();
-            }, 5000);
-        }
-
-        fullNameInput?.addEventListener('blur', validateFullName);
-        businessEmailInput?.addEventListener('blur', validateBusinessEmail);
-        projectScopeInput?.addEventListener('blur', validateProjectScope);
-
-        fullNameInput?.addEventListener('focus', () => {
-            fullNameInput.classList.remove('error');
-        });
-
-        businessEmailInput?.addEventListener('focus', () => {
-            businessEmailInput.classList.remove('error');
-        });
-
-        projectScopeInput?.addEventListener('focus', () => {
-            projectScopeInput.classList.remove('error');
-        });
-
-        contactForm?.addEventListener('submit', handleFormSubmit);
-
+        /* Smooth scroll for anchor links */
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 const href = this.getAttribute('href');
-                
                 if (href !== '#' && document.querySelector(href)) {
                     e.preventDefault();
-                    closeMenuOnNavigation();
-                    
-                    const target = document.querySelector(href);
-                    target.scrollIntoView({ behavior: 'smooth' });
+                    closeMenu();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
                 }
             });
         });
 
-        document.addEventListener('DOMContentLoaded', () => {
-            console.log('Alsz Landing Page Initialized');
+        /* EmailJS Form Submission */
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formSubmit = document.getElementById('formSubmit');
+            const formSuccess = document.getElementById('formSuccess');
+            
+            formSubmit.disabled = true;
+            formSubmit.textContent = 'Sending...';
+
+            emailjs.sendForm('service_landing', 'template_landing', this)
+                .then(function() {
+                    formSuccess.style.display = 'flex';
+                    document.getElementById('contactForm').reset();
+                    formSubmit.disabled = false;
+                    formSubmit.textContent = 'Get Your Free Consultation';
+                    
+                    setTimeout(() => {
+                        formSuccess.style.display = 'none';
+                    }, 5000);
+                }, function(error) {
+                    alert('Error sending message. Please try again. Error: ' + JSON.stringify(error));
+                    formSubmit.disabled = false;
+                    formSubmit.textContent = 'Get Your Free Consultation';
+                });
         });
+
+        console.log('Landing page loaded - EmailJS form ready');
     </script>
 </body>
 </html>
